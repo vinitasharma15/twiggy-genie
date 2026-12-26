@@ -2,6 +2,8 @@
 
 **India AI Open · Round 2 · AI Engineer (Build)**
 
+**Live Demo:** https://twiggy-genie-a0z6.onrender.com
+
 Twiggy Genie is a full-stack food delivery commerce platform, a remote **Streamable HTTP MCP server** (`/mcp`), and **Genie** — a Gemini-powered streaming web agent that orders food exclusively through the exact same MCP tools.
 
 All safety rules (diet restrictions, allergens, closed restaurants, prompt-injection sanitization, confirmation IDs, and high-value > ₹2,000 re-confirmation) are enforced **in server code**, not just in the LLM prompt.
@@ -30,8 +32,7 @@ All safety rules (diet restrictions, allergens, closed restaurants, prompt-injec
 
 ### Bonus
 - [x] **Hinglish Understanding**: Natural Hindi-English ordering, edits, confirmations, and tracking ("kuch teekha veg 300 ke andar", "do plate kar do", "haan order confirm kar do", "mera order kaha pahuncha?").
-- [x] **Time-of-Day Context**: Greeting and meal-window awareness (IST breakfast / lunch / chai-snacks / dinner).
-
+- [x] **Time-of-Day Context**: Provides meal-window-aware recommendations (breakfast, lunch, snacks, and dinner) using India Standard Time (IST).
 ---
 
 ## Quick Start (Local)
@@ -187,7 +188,7 @@ The full evaluation dataset contains 40 sample intents in `data/intents.json`. T
 
 ---
 
-## Deployment (Single Always-On Server)
+## Deployment (Single-Service Architecture)
 
 Includes ready-to-use `Dockerfile`, `render.yaml`, and `railway.json`:
 - **Render**: Create a new Blueprint / Web Service from this repo → set `GEMINI_API_KEY` → deploys cleanly with `/api/health` check.
@@ -196,5 +197,5 @@ Includes ready-to-use `Dockerfile`, `render.yaml`, and `railway.json`:
 ---
 
 ## AI Usage Log
-- Architecture planning, boilerplate scaffolding, MCP server wiring, guardrail test harness, React UI components, and documentation were drafted collaboratively with an AI coding assistant and reviewed end-to-end.
-- Deterministic security checks (`src/shared/guardrails.ts`, `src/shared/injectionGuard.ts`, `src/server/commerce.ts`, and `tests/guardrails.test.ts`) were verified locally against the live HTTP + Streamable HTTP `/mcp` server.
+- AI assistance was used during development for initial project scaffolding, technical guidance, debugging, and selected implementation tasks. The project architecture, integration decisions, and final implementation were reviewed and refined throughout development.
+- The application was tested through deterministic guardrail tests, API verification, manual end-to-end testing, and a 25-intent evaluation.
