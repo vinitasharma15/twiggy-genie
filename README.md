@@ -39,7 +39,7 @@ All safety rules (diet restrictions, allergens, closed restaurants, prompt-injec
 **Requirements:** Node.js `>= 22.5.0` (uses built-in `node:sqlite`, zero native build tools required) and a Google Gemini API key.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/vinitasharma15/twiggy-genie.git
 cd twiggy-genie
 npm install
 cp .env.example .env
@@ -157,12 +157,11 @@ Verifies 401 auth rejection, all 8 required tools, allergen/diet/Jain/closed-res
 With the server running and `GEMINI_API_KEY` set in `.env`:
 
 ```bash
-# Run the complete dataset(may require batching due to API rate limits)
+# Run the complete dataset (may require batching due to API rate limits)
 npm run eval
 
 # Run a specific batch (example: first 3 intents)
 npx tsx eval/run-eval.ts --start=0 --limit=3
-
 ```
 
 **Verified Evaluation Results**
@@ -182,9 +181,9 @@ npx tsx eval/run-eval.ts --start=0 --limit=3
 | Total estimated API cost | $0.151952 |
 | Average cost per intent | $0.006078 |
 
-Detailed per-intent results: `eval/results-25-combined.json`.
+The verified aggregate evaluation metrics are reported above. Temporary per-intent evaluation output files are excluded from the public repository.
 
-The full evaluation dataset contains 40 sample intents in `data/intents.json`. The results above represent the 25 intents successfully evaluated; the remaining 15 are not included in these metrics.
+The full evaluation dataset contains 40 sample intents in `data/intents.json`. The results above represent the 25 intents evaluated; the remaining 15 are not included in these metrics.
 
 ---
 
