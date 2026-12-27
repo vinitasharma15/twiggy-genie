@@ -9,6 +9,7 @@ import {
   Send,
   ShoppingBag,
   Sparkles,
+  Trash2,
   User,
   UtensilsCrossed,
   X,
@@ -24,6 +25,7 @@ import type {
 } from '../../shared/types';
 import {
   clearCartApi,
+  deleteAccount,
   fetchCart,
   fetchMe,
   fetchPreferences,
@@ -162,6 +164,24 @@ export const App: React.FC = () => {
     setMessages([]);
     setSessionId(undefined);
     setTab('chat');
+  };
+
+  const handleDeleteAccount = async () => {
+    const confirmed = window.confirm(
+      'Are you sure you want to permanently delete your account? Your profile, cart, order history, and chat history will also be deleted. This action cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    try {
+      await deleteAccount();
+      handleLogout();
+      window.alert('Your account has been deleted successfully.');
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Could not delete your account.';
+      window.alert(message);
+    }
   };
 
   const resetChat = () => {
@@ -431,6 +451,17 @@ export const App: React.FC = () => {
                 {cart?.item_count}
               </span>
             )}
+          </button>
+
+          {/* Delete Account */}
+          <button
+            type="button"
+            onClick={handleDeleteAccount}
+            title="Delete account"
+            aria-label="Delete account"
+            className="rounded-xl p-1.5 text-stone-400 transition hover:bg-rose-50 hover:text-rose-600"
+          >
+            <Trash2 className="h-4 w-4" />
           </button>
 
           <button

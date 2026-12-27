@@ -55,6 +55,12 @@ export async function fetchMe(): Promise<{ user: UserProfile; token: string }> {
   return apiFetch('/api/auth/me');
 }
 
+export async function deleteAccount(): Promise<{ message: string }> {
+  return apiFetch('/api/auth/account', {
+    method: 'DELETE',
+  });
+}
+
 export async function login(email: string, password: string): Promise<{ user: UserProfile; token: string }> {
   return apiFetch('/api/auth/login', {
     method: 'POST',

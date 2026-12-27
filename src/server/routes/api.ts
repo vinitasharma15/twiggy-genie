@@ -171,6 +171,60 @@ apiRouter.get('/auth/me', requireAuth, (req: AuthedRequest, res) => {
   res.json({ user: req.user, token: req.authToken });
 });
 
+apiRouter.delete('/auth/account', requireAuth, (req: AuthedRequest, res) => {
+  const user = req.user!;
+
+  // Protect built-in demo and evaluation accounts.
+  const protectedDemoIds = new Set([
+    'user_demo_veg',
+    'user_demo_jain',
+    'user_demo_nonveg',
+  ]);
+
+  if (
+    user.is_eval ||
+    protectedDemoIds.has(user.id) ||
+    user.email.toLowerCase().endsWith('@twiggy.demo')
+  ) {
+    res.status(403).json({
+      error: 'ACCOUNT_PROTECTED',
+      message: 'Demo and evaluation accounts cannot be deleted.',
+    });
+    return;
+  }
+
+  const db = getDb();
+
+  try {
+    db.exec('BEGIN IMMEDIATE');
+
+    const result = db.prepare('DELETE FROM users WHERE id = ?').run(user.id);
+
+    if (Number(result.changes) !== 1) {
+      db.exec('ROLLBACK');
+      res.status(404).json({
+        error: 'ACCOUNT_NOT_FOUND',
+        message: 'Account could not be found.',
+      });
+      return;
+    }
+
+    db.exec('COMMIT');
+
+    res.json({
+      message: 'Account deleted successfully.',
+    });
+  } catch (err) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore rollback errors if the transaction has already ended.
+    }
+
+    handleError(res, err);
+  }
+});
+
 const profileUpdateSchema = z.object({
   name: z.string().min(2).max(80).optional(),
   city: z.string().optional(),
